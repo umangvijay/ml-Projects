@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Compare a recurring local schedule across daylight saving changes. See the UTC time a workflow runner would use."><title>When will it run? · Umang Vijay</title>
+<style>
+:root{--ink:#172938;--muted:#465d6f;--line:#d9e0e2;--accent:#2156ac;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#f6f7f4}
+*{box-sizing:border-box}body{margin:0}header,main,footer{width:min(1100px,90%);margin:auto}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:23px 0;border-bottom:1px solid var(--line)}a{color:var(--accent);text-underline-offset:4px;font-weight:600}header a{text-decoration:none;font-size:14px}header a:hover{text-decoration:underline}header strong{letter-spacing:-.5px}nav{display:flex;gap:20px}.mark{background:var(--ink);color:white;font:bold 14px monospace;display:inline-block;padding:8px;border-radius:8px;margin-right:9px}main{padding:clamp(32px,6vw,72px) 0 36px}h1,h2,p{margin:0}h1{font-size:clamp(38px,6.5vw,76px);line-height:1.08;letter-spacing:-.055em;margin:12px 0 16px}h2{font-size:22px;letter-spacing:-.03em}p{color:var(--muted)}.eyebrow,small{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em;color:var(--accent)}.lead{font-size:clamp(17px,2vw,20px);max-width:780px}.work{display:grid;grid-template-columns:35% 1fr;background:white;box-shadow:0 12px 35px #192c3b09;border:1px solid var(--line);border-radius:20px;overflow:hidden;margin:35px 0 21px}.tools,article{padding:clamp(22px,3vw,40px);min-width:0}.tools{border-right:1px solid var(--line);background:color-mix(in srgb,var(--accent) 5%,white)}label{display:block;font-weight:600;font-size:15px;margin-top:19px}select,input{display:block;font:inherit;width:100%;margin-top:7px;border:1px solid #9eafb5;border-radius:9px;background:white;color:var(--ink);padding:10px;accent-color:var(--accent)}input[type=range]{padding:0;margin:15px 0 22px}button{background:none;border:none;color:var(--accent);font:600 14px system-ui;text-decoration:underline;cursor:pointer;padding:0;margin-top:22px}article{display:flex;flex-direction:column;justify-content:center;gap:16px;min-height:330px}article p{font-size:15px}.major{color:var(--accent);font-weight:700;font-size:clamp(30px,4vw,49px);letter-spacing:-.045em;line-height:1.18;overflow-wrap:anywhere}.item{padding:13px 0;border-top:1px solid var(--line)}.item:last-child{padding-bottom:0}.pill{background:#edf1f2;padding:4px 10px;border-radius:20px;font-size:13px}.bar{display:block;height:9px;border-radius:8px;background:#e2e8ec;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);border-radius:inherit}pre{overflow:auto;background:#192939;color:#f1f7fc;padding:19px;border-radius:12px;line-height:1.9;font-size:14px}pre b{color:#92f0bc}footer{font-size:14px;padding:22px 0 44px;border-top:1px solid var(--line)}.note{font-size:14px;max-width:880px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #468bed;outline-offset:3px}@media(max-width:700px){.work{grid-template-columns:1fr}.tools{border:0;border-bottom:1px solid var(--line)}article{min-height:auto}nav{gap:13px}header{padding:15px 0}.mark{display:none}.item{overflow-wrap:anywhere}}
+</style></head><body>
+<header><strong><span class="mark">UV</span>Umang Vijay</strong><nav><a href="../">All demos</a><a href="https://github.com/umangvijay/AgenticOS-Google-DEVPOST">GitHub ↗</a></nav></header>
+<main><div class="eyebrow">AgentOS · Scheduling &nbsp; / &nbsp; Interactive demo</div><h1>When will it run?</h1><p class="lead">Compare a recurring local schedule across daylight saving changes. See the UTC time a workflow runner would use.</p>
+<section class="work"><form class="tools" id="settings"><h2>Try it yourself</h2><label>Local time zone<select id="zone"><option value="0">New York</option><option value="1">London</option><option value="2">Kolkata</option><option value="3">Tokyo</option></select></label><label>Example week<select id="season"><option value="0">March 2026</option><option value="1">October 2026</option><option value="2">November 2026</option></select></label><label>Local hour · 24-hour clock<input type="range" id="hour" min="5" max="21" value="9"></label><button type="reset">Reset example</button></form><article id="result" aria-live="polite"><noscript>Enable JavaScript to try the interactive example.</noscript></article></section>
+<p class="note">Browser simulation of the wall-clock scheduling concept using time-zone data from your device. No workflow is scheduled. <a href="https://devpost.com/software/agentos-e0wuf1">View the hackathon submission</a>.</p></main><footer><a href="https://github.com/umangvijay/AgenticOS-Google-DEVPOST/blob/main/backend/services/schedule_time.py">Explore the source ↗</a><span>Runs in this browser · No sign-in required</span></footer>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id),val=id=>byId(id).value,num=id=>Number(val(id));
+const badge=x=>'<span class="pill">'+x+'</span>',line=(a,b)=>'<div class="line"><strong>'+a+'</strong>'+badge(b)+'</div>',item=(a,b,note='')=>'<div class="item">'+line(a,b)+(note?'<p>'+note+'</p>':'')+'</div>',bar=p=>'<span class="bar"><i style="width:'+p+'%"></i></span>',hero=x=>'<div class="major">'+x+'</div>',label=x=>'<small>'+x+'</small>';
+function render(){
+ const zone=['America/New_York','Europe/London','Asia/Kolkata','Asia/Tokyo'][num('zone')],month=[2,9,10][num('season')],day=[7,24,1][num('season')],hour=num('hour');
+ const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:zone,hourCycle:'h23',hour:'2-digit',minute:'2-digit'});
+ const title=String(hour).padStart(2,'0')+':00';
+ let html=label('Daily schedule')+hero(title+' local')+'<p>'+zone+' · time on the runner in UTC</p>';
+ for(let offset of [-1,0,1,2]){
+  const t=Date.UTC(2026,month,day+offset,hour),stamp=fmt.format(new Date(t)),parts=stamp.split(':').map(Number);
+  let delta=hour*60-parts[0]*60-parts[1];
+  if(delta>720)delta-=1440;
+  if(delta< -720)delta+=1440;
+  const utc=new Date(t+delta*60000);
+  html+=item(new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}),utc.toISOString().slice(11,16)+' UTC'+(utc.getUTCDate()!==new Date(t).getUTCDate()?(delta<0?' · previous day':' · next day'):''))
+ }return html
+}
+function refresh(){byId('result').innerHTML=render()}
+byId('settings').addEventListener('input',refresh);
+byId('settings').addEventListener('reset',()=>setTimeout(refresh,0));
+byId('settings').addEventListener('submit',e=>e.preventDefault());
+refresh();
+</script></body></html>
