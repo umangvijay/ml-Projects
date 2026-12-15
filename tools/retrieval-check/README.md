@@ -26,3 +26,25 @@ This example returns 0.5 recall and 0.5 reciprocal rank. The latter uses the pos
 ## Limits and contributions
 
 These are ranking metrics. They say nothing about the truth of generated answers. Provide tests with synthetic IDs for any changes. Never commit sensitive query text or records. This development snapshot has no published release or distribution license. No package was uploaded.
+
+## Compare cutoffs locally
+
+Run the same fixture at several depths with Python and SQLite 3.25 or newer.
+
+    python3 history_sqlite.py example.json -k 1 2 3
+
+The default database lives in memory. For a persistent comparison, pass
+`--database /path/to/local.sqlite` outside your checkout. The installed
+command is `retrieval-history`. No service or API credentials are involved.
+
+Each row stores the SHA-256 digest of the sorted-key JSON fixture, cutoff,
+query count, mean recall, MRR and a timestamp. Repeating a cutoff does not
+add another row. The gain compares adjacent stored cutoffs for the same
+fixture. Changing the rankings starts a different comparison. The digest
+is a fingerprint, not encryption. Keep the database private and use only
+synthetic IDs.
+
+Call `history_sqlite.record(connection, cases, k)` to reuse a SQLite
+connection. It returns the ordered comparison rows and respects any
+transaction already open on the connection. A caller can roll back both
+the measurement and its own pending work.
