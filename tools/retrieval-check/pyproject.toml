@@ -12,6 +12,7 @@ readme = "README.md"
 
 [project.scripts]
 retrieval-check = "retrieval_check:main"
+retrieval-history = "history_sqlite:main"
 
 [tool.setuptools]
-py-modules = ["retrieval_check"]
+py-modules = ["retrieval_check", "history_sqlite"]
