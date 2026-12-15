@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retrieval-check-local"
+version = "0.1.0.dev0"
+description = "Measure ranked document retrieval from saved, content-free JSON fixtures"
+requires-python = ">=3.10"
+dependencies = []
+readme = "README.md"
+
+[project.scripts]
+retrieval-check = "retrieval_check:main"
+
+[tool.setuptools]
+py-modules = ["retrieval_check"]
