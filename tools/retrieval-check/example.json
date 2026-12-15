@@ -1,0 +1,5 @@
+[
+  {"expected":["guide","notes"],"results":[{"document_id":"other"},{"document_id":"guide"},{"document_id":"guide"}]},
+  {"expected":["setup"],"results":["setup","notes"]},
+  {"expected":["guide"],"results":[]}
+]

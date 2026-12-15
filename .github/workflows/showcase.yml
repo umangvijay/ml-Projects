@@ -1,0 +1,29 @@
+name: Offline showcase checks
+on:
+  push:
+    branches: [main]
+    paths: ['showcase/**', 'checks/**', 'tools/retrieval-check/**', '.github/workflows/showcase.yml']
+  pull_request:
+    paths: ['showcase/**', 'checks/**', 'tools/retrieval-check/**', '.github/workflows/showcase.yml']
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  local:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            showcase
+            checks
+            tools/retrieval-check
+      - run: node checks/showcase.cjs
+      - run: node checks/scheduler.cjs showcase/agentos/index.html | python3 checks/compare.py
+        shell: bash
+      - run: python3 -m unittest discover -s tests -v
+        working-directory: tools/retrieval-check
